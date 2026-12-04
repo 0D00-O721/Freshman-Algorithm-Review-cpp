@@ -1,7 +1,7 @@
 #include<bits/stdc++.h>
 using namespace std;
 const int N=1e4+10;
-const int inf=2147483647;
+const int inf=2e9;
 struct node{
     int v,w;
 };

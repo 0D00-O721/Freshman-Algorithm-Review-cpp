@@ -1,7 +1,7 @@
 #include<bits/stdc++.h>
 using namespace std;
 const int N=1e4+10;
-const int inf=2147483647;
+const int inf = 2e9;
 int vis[N],d[N];        //在别处使用的时候考虑一下要不要开longlong
 int n,m,s;
 struct node{

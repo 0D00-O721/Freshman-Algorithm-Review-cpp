@@ -2,7 +2,7 @@
 using namespace std;
 const int N=4e5+10;
 int vis[N],match[N],n,m,cnt,t;
-//matchÊı×é¿ÉÒÔ²é¿´ÏêÏ¸µÄÆ¥ÅäÇé¿ö
+//matchæ•°ç»„å¯ä»¥æŸ¥çœ‹è¯¦ç»†çš„åŒ¹é…æƒ…å†µ
 int h[N];
 struct line{
 	int Nxt,to;
@@ -18,23 +18,23 @@ bool findPath(int u){
 		if(!vis[v]){
 			vis[v]=true;
 			if(!match[v] || findPath(match[v])){
-				match[v]=u; //·¢ÏÖÔö¹ãÂ·£¬»òÕßÖ±½Ó¾Í¿ÉÒÔÓëÁÚµãÆ¥Åä
+				match[v]=u; //å‘ç°å¢å¹¿è·¯ï¼Œæˆ–è€…ç›´æ¥å°±å¯ä»¥ä¸é‚»ç‚¹åŒ¹é…
 				return true;
 			}
 		} 
-	}return false; //Ö±µ½±éÀúÍêËùÓĞµÄµã£¬¶¼Ã»ÓĞ·¢ÏÖÔö¹ãÂ·ÏÂ
+	}return false; //ç›´åˆ°éå†å®Œæ‰€æœ‰çš„ç‚¹ï¼Œéƒ½æ²¡æœ‰å‘ç°å¢å¹¿è·¯ä¸‹
 }
 
 int MaxMatch(){
 	int ans=0;
 	for(int u=1;u<=n;u++){
-		memset(vis,0,sizeof(vis));//¼ÇµÃ³õÊ¼»¯£¡
-		if(findPath(u)) ans++;	//ÕÒµ½Ôö¹ãÂ·£¬Æ¥ÅäÊıÁ¿+1
+		memset(vis,0,sizeof(vis));//è®°å¾—åˆå§‹åŒ–ï¼
+		if(findPath(u)) ans++;	//æ‰¾åˆ°å¢å¹¿è·¯ï¼ŒåŒ¹é…æ•°é‡+1
 	}return ans;
 }
 int main(){
-	scanf("%d%d%d",&n,&m,&t);//ÉÏÃæµÄÊıÁ¿£¬ÏÂÃæµÄÊıÁ¿£¬±ßµÄÊıÁ¿
-	//×ó1-n,n+1 - m+n
+	scanf("%d%d%d",&n,&m,&t);//ä¸Šé¢çš„æ•°é‡ï¼Œä¸‹é¢çš„æ•°é‡ï¼Œè¾¹çš„æ•°é‡
+	//å·¦1-n,n+1 - m+n
 	for(int i=0,u,v;i<t;i++){
 		scanf("%d%d",&u,&v);
 		link(u,v+n);
